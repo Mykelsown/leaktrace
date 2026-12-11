@@ -4,3 +4,7 @@ extend-exclude = ["core/migrations"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+
+# Vercel runs this after installing requirements.txt, so the Neon schema is current on every deploy.
+[tool.vercel.scripts]
+build = "python manage.py migrate --noinput"

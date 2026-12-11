@@ -110,10 +110,10 @@ npm install && npm run dev            # http://localhost:5173
 ## Host it for free
 
 - **Database:** a free Neon Postgres project. Copy its connection string.
-- **API:** Koyeb, from this repo with work directory `backend` (the `Procfile` runs migrations, then gunicorn). Set `DJANGO_DEBUG=false`, `DJANGO_ALLOWED_HOSTS=.koyeb.app`, `DJANGO_SECRET_KEY`, `FINGERPRINT_SECRET`, `DATABASE_URL`, `OPERATOR_PRIVATE_KEY` (the wallet holding `OPERATOR_ROLE`), `CORS_ALLOWED_ORIGINS` (the frontend URL) and the chain values from `.env.example`.
-- **Frontend:** import the repo on Vercel with root directory `frontend` and set `VITE_API_URL` to the Koyeb URL.
+- **API:** a second Vercel project with root directory `backend`. Vercel detects Django, collects static files and runs migrations through `[tool.vercel.scripts]` in `pyproject.toml`. Set `DJANGO_DEBUG=false`, `DJANGO_ALLOWED_HOSTS=.vercel.app`, `DJANGO_SECRET_KEY`, `FINGERPRINT_SECRET`, `DATABASE_URL`, `OPERATOR_PRIVATE_KEY` (the wallet holding `OPERATOR_ROLE`), `CORS_ALLOWED_ORIGINS` (the frontend URL) and the chain values from `.env.example`.
+- **Frontend:** import the repo on Vercel with root directory `frontend` and set `VITE_API_URL` to the API project URL.
 
-Uploaded CSVs are stored in Postgres, so they survive restarts on hosts with ephemeral disks. The free Koyeb service sleeps when idle, so the first request after a pause takes a little while.
+Uploaded CSVs are stored in Postgres, so they survive restarts on hosts with ephemeral disks. Vercel limits request bodies to 4.5 MB, so keep uploaded CSVs under that.
 
 ## Tests
 
