@@ -1,0 +1,6 @@
+[tool.ruff]
+line-length = 110
+extend-exclude = ["core/migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
