@@ -96,6 +96,19 @@ def _project(name: str, a: dict, tx_hash: str) -> None:
         License.objects.filter(license_id=int(a["tokenId"])).update(holder=a["to"])
     elif name == "LicenseRevoked":
         License.objects.filter(license_id=int(a["licenseId"])).update(revoked=True)
+    elif name == "LeakReported":
+        # The chain is the source of truth, so a fresh database rebuilds leak records too.
+        lic = License.objects.filter(license_id=int(a["licenseId"])).first()
+        if lic:
+            LeakReport.objects.get_or_create(
+                tx_hash=tx_hash,
+                defaults={
+                    "license": lic,
+                    "accessor": a["accessor"],
+                    "evidence_hash": a["evidenceHash"],
+                    "matched_tokens": 0,
+                },
+            )
 
 
 _last_sync = 0.0
@@ -249,12 +262,15 @@ def detect_leak(content: bytes, client=None) -> LeakResult:
         tx_hash = client.report_leak(grant.license.license_id, grant.accessor, evidence_hash)
     except ChainError as exc:
         raise ServiceError(str(exc), 502) from exc
-    LeakReport.objects.create(
-        license=grant.license,
-        accessor=grant.accessor,
-        evidence_hash=evidence_hash,
-        matched_tokens=hits[token],
+    # The indexer may already have stored this report from the chain event; keep one row.
+    LeakReport.objects.update_or_create(
         tx_hash=tx_hash,
+        defaults={
+            "license": grant.license,
+            "accessor": grant.accessor,
+            "evidence_hash": evidence_hash,
+            "matched_tokens": hits[token],
+        },
     )
     return LeakResult(True, grant.license.license_id, grant.accessor, hits[token], evidence_hash, tx_hash)
 

@@ -140,7 +140,7 @@ def download(request, license_id: int):
     try:
         body = json.loads(request.body)
         address, signature, timestamp = str(body["address"]), str(body["signature"]), int(body["timestamp"])
-    except (ValueError, KeyError, TypeError):
+    except ValueError, KeyError, TypeError:
         return _error("Send JSON with address, signature and timestamp.")
     result = services.download(license_id, address, timestamp, signature)
     resp = HttpResponse(result.content, content_type="text/csv")
@@ -166,6 +166,7 @@ def detect_leak(request):
 
 @require_GET
 def list_leaks(request):
+    services.sync_if_stale()
     leaks = LeakReport.objects.select_related("license__dataset").order_by("-created_at")
     return JsonResponse(
         {

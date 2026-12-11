@@ -273,3 +273,17 @@ def test_canary_rows_copy_real_values_in_non_key_columns():
     out = fingerprint.fingerprint_csv(CSV, "aaaa1111", 3).decode().strip().splitlines()[1:]
     for row in (line.split(",") for line in out if "aaaa1111" in line):
         assert row[3] in {r[3] for r in real}  # balance copied, not invented
+
+
+@pytest.mark.django_db
+def test_indexer_rebuilds_leak_reports_from_chain_once():
+    _seed("0xHolder")
+    ev = _event(
+        "LeakReported",
+        {"licenseId": 1, "accessor": "0xHolder", "evidenceHash": "0xe", "reporter": "0xOp"},
+        tx="0xleak",
+    )
+    services.apply_event(ev)
+    services.apply_event(ev)
+    report = LeakReport.objects.get()
+    assert report.accessor == "0xHolder" and report.tx_hash == "0xleak"
