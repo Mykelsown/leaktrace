@@ -6,6 +6,8 @@ Companies share data all the time: with B2B partners, with vendors that train ML
 
 Built at the Hackmamba Lagos Hackathon, 11 Dec 2026.
 
+**Live demo:** https://leaktrace-ledger.netlify.app (connect a wallet on Avalanche Fuji)
+
 ## How it works
 
 1. **Register.** The data owner uploads a CSV to the LeakTrace server and registers it onchain. Only the file's keccak256 hash goes onchain, never the data.
