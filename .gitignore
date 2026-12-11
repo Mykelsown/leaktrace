@@ -1,0 +1,31 @@
+# secrets
+.env
+*.env
+!.env.example
+
+# foundry
+contracts/out/
+contracts/cache/
+contracts/broadcast/*/31337/
+contracts/lib/
+
+# python
+backend/.venv/
+__pycache__/
+*.pyc
+backend/media/
+backend/staticfiles/
+
+# node
+node_modules/
+frontend/dist/
+
+# editors / os
+.vscode/
+.idea/
+.DS_Store
+
+# private notes
+PLAN.md
+HACKATHON_PLAN.md
+contracts/broadcast/**/*.lock
