@@ -1,3 +1,20 @@
+[project]
+name = "leaktrace-backend"
+version = "0.1.0"
+requires-python = ">=3.14"
+# Runtime dependencies (Vercel installs from here). requirements.txt adds the dev tools.
+dependencies = [
+    "dj-database-url==3.1.2",
+    "django-cors-headers==4.9.0",
+    "Django==6.1.4",
+    "gunicorn==27.0.1",
+    "psycopg-binary==3.3.10",
+    "psycopg==3.3.10",
+    "python-dotenv==1.2.4",
+    "web3==8.0.0",
+    "whitenoise==6.12.0",
+]
+
 [tool.ruff]
 line-length = 110
 extend-exclude = ["core/migrations"]
