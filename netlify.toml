@@ -1,0 +1,15 @@
+# Netlify serves the frontend and proxies /api to the Django API on Vercel.
+# Same origin for the browser, and visitors never need to reach vercel.app directly.
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://leaktrace-api.vercel.app/api/:splat"
+  status = 200
+  force = true

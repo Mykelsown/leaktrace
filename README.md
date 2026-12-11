@@ -111,7 +111,7 @@ npm install && npm run dev            # http://localhost:5173
 
 - **Database:** a free Neon Postgres project. Copy its connection string.
 - **API:** a second Vercel project with root directory `backend`. Vercel detects Django, collects static files and runs migrations through `[tool.vercel.scripts]` in `pyproject.toml`. Set `DJANGO_DEBUG=false`, `DJANGO_ALLOWED_HOSTS=.vercel.app`, `DJANGO_SECRET_KEY`, `FINGERPRINT_SECRET`, `DATABASE_URL`, `OPERATOR_PRIVATE_KEY` (the wallet holding `OPERATOR_ROLE`), `CORS_ALLOWED_ORIGINS` (the frontend URL) and the chain values from `.env.example`.
-- **Frontend:** import the repo on Vercel with root directory `frontend` and set `VITE_API_URL` to the API project URL.
+- **Frontend:** Netlify builds `frontend` using `netlify.toml` and proxies `/api/*` to the API project, so the browser talks to one origin and never needs to reach `vercel.app` directly (useful on networks that block it).
 
 Uploaded CSVs are stored in Postgres, so they survive restarts on hosts with ephemeral disks. Vercel limits request bodies to 4.5 MB, so keep uploaded CSVs under that.
 
