@@ -109,11 +109,11 @@ npm install && npm run dev            # http://localhost:5173
 
 ## Host it for free
 
-- **Database:** a free Neon Postgres project. Copy its pooled connection string.
-- **API:** Render reads `render.yaml`. Create a Blueprint from this repo, then set `DATABASE_URL`, `OPERATOR_PRIVATE_KEY` (the operator wallet that holds `OPERATOR_ROLE`) and `CORS_ALLOWED_ORIGINS` (the frontend URL) in the dashboard. Migrations run on start.
-- **Frontend:** import the repo on Vercel with root directory `frontend` and set `VITE_API_URL` to the Render URL.
+- **Database:** a free Neon Postgres project. Copy its connection string.
+- **API:** Koyeb, from this repo with work directory `backend` (the `Procfile` runs migrations, then gunicorn). Set `DJANGO_DEBUG=false`, `DJANGO_ALLOWED_HOSTS=.koyeb.app`, `DJANGO_SECRET_KEY`, `FINGERPRINT_SECRET`, `DATABASE_URL`, `OPERATOR_PRIVATE_KEY` (the wallet holding `OPERATOR_ROLE`), `CORS_ALLOWED_ORIGINS` (the frontend URL) and the chain values from `.env.example`.
+- **Frontend:** import the repo on Vercel with root directory `frontend` and set `VITE_API_URL` to the Koyeb URL.
 
-Uploaded CSVs are stored in Postgres, so they survive restarts on hosts with ephemeral disks. The free Render service sleeps when idle, so the first request after a pause takes a little while.
+Uploaded CSVs are stored in Postgres, so they survive restarts on hosts with ephemeral disks. The free Koyeb service sleeps when idle, so the first request after a pause takes a little while.
 
 ## Tests
 
