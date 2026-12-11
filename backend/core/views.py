@@ -95,9 +95,7 @@ def upload_dataset(request):
         return _error("Attach a CSV file in the 'file' field.")
     if f.size > MAX_UPLOAD:
         return _error("File is larger than 5 MB.")
-    content = f.read()
-    f.seek(0)
-    df = services.store_dataset_file(request.POST.get("name") or f.name, content, f)
+    df = services.store_dataset_file(request.POST.get("name") or f.name, f.read())
     return JsonResponse({"content_hash": df.content_hash, "name": df.name})
 
 

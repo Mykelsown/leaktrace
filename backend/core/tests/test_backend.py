@@ -1,7 +1,6 @@
 import time
 
 import pytest
-from django.core.files.base import ContentFile
 from django.test import override_settings
 from eth_account import Account
 from eth_account.messages import encode_defunct
@@ -51,8 +50,7 @@ def _event(name, args, tx="0xtx1", idx=0, block=1):
 def _seed(holder):
     """Dataset + license as the indexer would build them, plus the uploaded file."""
     content_hash = services.keccak_hex(CSV)
-    df = DatasetFile(content_hash=content_hash, name="customers.csv")
-    df.file.save("customers.csv", ContentFile(CSV), save=True)
+    DatasetFile.objects.create(content_hash=content_hash, name="customers.csv", content=CSV)
     ds = Dataset.objects.create(
         dataset_id=1,
         owner="0xOwner",

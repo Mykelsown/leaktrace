@@ -12,7 +12,7 @@ class DatasetFile(models.Model):
 
     content_hash = models.CharField(max_length=66, unique=True)  # 0x + keccak256 hex
     name = models.CharField(max_length=200)
-    file = models.FileField(upload_to="datasets/")
+    content = models.BinaryField()  # stored in Postgres so it survives ephemeral hosting disks
     uploaded_at = models.DateTimeField(auto_now_add=True)
 
 

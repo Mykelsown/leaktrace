@@ -1,9 +1,12 @@
-Django==6.1.4
+dj-database-url==3.1.2
 django-cors-headers==4.9.0
-psycopg==3.3.10
+Django==6.1.4
+gunicorn==27.0.1
 psycopg-binary==3.3.10
-pytest==9.2.0
+psycopg==3.3.10
 pytest-django==4.14.0
+pytest==9.2.0
 python-dotenv==1.2.4
 ruff==0.17.7
 web3==8.0.0
+whitenoise==6.12.0

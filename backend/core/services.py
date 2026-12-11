@@ -29,7 +29,7 @@ class ServiceError(Exception):
 # ------------------------------------------------------------------ datasets
 
 
-def store_dataset_file(name: str, content: bytes, django_file) -> DatasetFile:
+def store_dataset_file(name: str, content: bytes) -> DatasetFile:
     if not content:
         raise ServiceError("The file is empty.")
     try:
@@ -40,7 +40,7 @@ def store_dataset_file(name: str, content: bytes, django_file) -> DatasetFile:
     existing = DatasetFile.objects.filter(content_hash=content_hash).first()
     if existing:
         return existing
-    return DatasetFile.objects.create(content_hash=content_hash, name=name[:200], file=django_file)
+    return DatasetFile.objects.create(content_hash=content_hash, name=name[:200], content=content)
 
 
 # ------------------------------------------------------------------ indexer
@@ -190,8 +190,7 @@ def download(license_id: int, address: str, timestamp: int, signature: str, clie
         raise ServiceError("The data owner has not uploaded the file for this dataset.", 404)
 
     token = fingerprint.canary_token(settings.FINGERPRINT_SECRET, license_id, address)
-    with df.file.open("rb") as fh:
-        content = fingerprint.fingerprint_csv(fh.read(), token, settings.CANARY_ROWS)
+    content = fingerprint.fingerprint_csv(bytes(df.content), token, settings.CANARY_ROWS)
     file_hash = keccak_hex(content)
     filename = f"{df.name.rsplit('.', 1)[0]}-license-{license_id}.csv"
 

@@ -107,6 +107,14 @@ npm install && npm run dev            # http://localhost:5173
 5. Restart the backend and open the frontend. MetaMask will offer to switch to Fuji.
 6. Fill in the "Deployed contract" table above.
 
+## Host it for free
+
+- **Database:** a free Neon Postgres project. Copy its pooled connection string.
+- **API:** Render reads `render.yaml`. Create a Blueprint from this repo, then set `DATABASE_URL`, `OPERATOR_PRIVATE_KEY` (the operator wallet that holds `OPERATOR_ROLE`) and `CORS_ALLOWED_ORIGINS` (the frontend URL) in the dashboard. Migrations run on start.
+- **Frontend:** import the repo on Vercel with root directory `frontend` and set `VITE_API_URL` to the Render URL.
+
+Uploaded CSVs are stored in Postgres, so they survive restarts on hosts with ephemeral disks. The free Render service sleeps when idle, so the first request after a pause takes a little while.
+
 ## Tests
 
 ```bash
